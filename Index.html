@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Haven - Home & Garden</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c2c 100%);
+            color: white;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .top-bar {
+            background: rgba(0,0,0,0.2);
+            padding: 10px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #a8d584;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(45, 80, 22, 0.7), rgba(45, 80, 22, 0.7)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%234a7c2c" width="1200" height="600"/><circle fill="%23559933" cx="200" cy="150" r="80"/><circle fill="%23669944" cx="800" cy="400" r="100"/><circle fill="%23447722" cx="1000" cy="200" r="60"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 5%;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #2d5016;
+        }
+        
+        .btn-secondary:hover {
+            background: #f0f0f0;
+            transform: translateY(-3px);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 5%;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            color: #2d5016;
+            margin-bottom: 50px;
+        }
+        
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .category-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            background: linear-gradient(135deg, #a8d584 0%, #6fb33f 100%);
+        }
+        
+        .category-content {
+            padding: 25px;
+        }
+        
+        .category-title {
+            font-size: 24px;
+            color: #2d5016;
+            margin-bottom: 10px;
+        }
+        
+        .category-desc {
+            color: #666;
+            font-size: 15px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            height: 220px;
+            background: linear-gradient(135deg, #e8f5e1 0%, #c8e6c9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            position: relative;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2d5016;
+            margin-bottom: 8px;
+        }
+        
+        .product-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .product-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4a7c2c;
+        }
+        
+        .add-to-cart {
+            background: #4a7c2c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background: #3a6c1c;
+        }
+        
+        .features {
+            background: linear-gradient(135deg, #e8f5e1 0%, #d4edda 100%);
+            padding: 80px 5%;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .feature-item {
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 22px;
+            color: #2d5016;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .feature-text {
+            color: #666;
+            font-size: 15px;
+        }
+        
+        .newsletter {
+            background: #2d5016;
+            color: white;
+            padding: 60px 5%;
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        .newsletter p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+        }
+        
+        .footer {
+            background: #1a2f0e;
+            color: white;
+            padding: 60px 5% 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #a8d584;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #a8d584;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="top-bar">
+            🌱 Free Shipping on Orders Over $50 | 🎁 10% Off Your First Order
+        </div>
+        <nav class="nav">
+            <div class="logo">🏡 Green Haven</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#garden">Garden Tips</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#cart">🛒 Cart (0)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Transform Your Space Into Paradise</h1>
+        <p>Discover premium plants, garden tools, and home décor to create your dream indoor and outdoor oasis</p>
+        <div class="hero-buttons">
+            <button class="btn btn-primary">Shop Now</button>
+            <button class="btn btn-secondary">Garden Guide</button>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">Shop By Category</h2>
+        <div class="categories">
+            <div class="category-card">
+                <div class="category-image">🌿</div>
+                <div class="category-content">
+                    <h3 class="category-title">Indoor Plants</h3>
+                    <p class="category-desc">Bring life to your home with beautiful indoor plants perfect for any space</p>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-image">🌳</div>
+                <div class="category-content">
+                    <h3 class="category-title">Outdoor Plants</h3>
+                    <p class="category-desc">Create stunning gardens with our selection of trees, shrubs, and flowers</p>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-image">🔨</div>
+                <div class="category-content">
+                    <h3 class="category-title">Garden Tools</h3>
+                    <p class="category-desc">Professional quality tools for all your gardening needs</p>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-image">🪴</div>
+                <div class="category-content">
+                    <h3 class="category-title">Pots & Planters</h3>
+                    <p class="category-desc">Stylish containers to complement your plants and décor</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Featured Products</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    🌵
+                    <span class="product-badge">NEW</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Desert Cactus Collection</h3>
+                    <p class="product-desc">Low maintenance, drought-resistant cacti perfect for beginners</p>
+                    <div class="product-footer">
+                        <span class="product-price">$24.99</span>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    🌺
+                    <span class="product-badge">SALE</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Tropical Hibiscus</h3>
+                    <p class="product-desc">Vibrant flowering plant that blooms year-round</p>
+                    <div class="product-footer">
+                        <span class="product-price">$34.99</span>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">🌱</div>
+                <div class="product-info">
+                    <h3 class="product-name">Herb Garden Starter Kit</h3>
+                    <p class="product-desc">Everything you need to grow fresh herbs at home</p>
+                    <div class="product-footer">
+                        <span class="product-price">$42.99</span>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">🌸</div>
+                <div class="product-info">
+                    <h3 class="product-name">Rose Bush Collection</h3>
+                    <p class="product-desc">Classic roses in multiple colors for your garden</p>
+                    <div class="product-footer">
+                        <span class="product-price">$39.99</span>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🚚</div>
+                <h3 class="feature-title">Free Shipping</h3>
+                <p class="feature-text">On all orders over $50 within the continental US</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">🌟</div>
+                <h3 class="feature-title">Quality Guarantee</h3>
+                <p class="feature-text">30-day money back guarantee on all plants</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">📚</div>
+                <h3 class="feature-title">Expert Advice</h3>
+                <p class="feature-text">Free gardening tips and care guides with every purchase</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">💬</div>
+                <h3 class="feature-title">24/7 Support</h3>
+                <p class="feature-text">Our team is always here to help with your questions</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <h2>Join Our Garden Community</h2>
+        <p>Subscribe for exclusive offers, gardening tips, and seasonal inspiration</p>
+        <form class="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Green Haven</h3>
+                <p>We're passionate about helping you create beautiful spaces with quality plants and expert guidance.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#blog">Garden Blog</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#shipping">Shipping Info</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#returns">Returns</a></li>
+                    <li><a href="#track">Track Order</a></li>
+                    <li><a href="#care">Plant Care</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <ul>
+                    <li><a href="#facebook">Facebook</a></li>
+                    <li><a href="#instagram">Instagram</a></li>
+                    <li><a href="#pinterest">Pinterest</a></li>
+                    <li><a href="#youtube">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Green home. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+</body>
+</html>
